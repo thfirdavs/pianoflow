@@ -8,3 +8,29 @@ html{min-height:100%;background:#f3f2ee}body{overscroll-behavior-y:contain}butto
  body{min-height:100dvh}.app{min-height:100dvh}.main,main{padding-left:10px;padding-right:10px}.studio{padding-left:8px;padding-right:8px}.studiohead h3{font-size:12px}.roll{height:clamp(145px,29vh,220px)}.keyboard{height:clamp(58px,12vh,82px)}.white small{font-size:6px}.black{height:58%;width:1.55%}.top-actions{gap:8px}.tagline{display:none}.install-app{font-size:9px!important;padding:7px 8px!important}.transport{gap:7px}.playgroup small{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lower{padding-bottom:10px}
 }
 @media(hover:none){.nav:hover,.import:hover,.panelbottom button:hover{background:initial}}
+
+
+/* PianoFlow collapsible workspace */
+.sidebar-closed .sidebar {
+  display: none !important;
+}
+.sidebar-closed main {
+  max-width: 100%;
+  width: 100%;
+  padding-left: clamp(10px, 2vw, 30px);
+  padding-right: clamp(10px, 2vw, 30px);
+}
+.menu-toggle {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e0ded7;
+  border-radius: 8px;
+  background: #fbfaf6;
+  color: #53634f;
+  cursor: pointer;
+  font-size: 17px;
+}
+.roll {
+  height: clamp(220px, 42vh, 420px);
+}
