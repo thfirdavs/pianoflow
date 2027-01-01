@@ -20,7 +20,38 @@ export default function App(){
   void run();return()=>{mounted=false;cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());void ctx?.close()};
  },[micOn,source,onNote]);
  useEffect(()=>{if(!playing)return;let id=0;const tick=(t:number)=>{if(!last.current)last.current=t;const dt=(t-last.current)/1000;last.current=t;if(!waitRef.current)setCurrent(v=>Math.min(songRef.current.duration,v+dt*speed));else{const n=songRef.current.notes.filter(x=>(handRef.current==='both'||x.hand===handRef.current)&&x.start>=currentRef.current-.04).sort((a,b)=>a.start-b.start)[0];if(n&&n.start-currentRef.current<.08)setCurrent(n.start);if(!n)setPlaying(false)}id=requestAnimationFrame(tick)};id=requestAnimationFrame(tick);return()=>cancelAnimationFrame(id)},[playing,speed]);
- const importMidi=async(f?:File)=>{if(!f)return;try{const midi=new Midi(await f.arrayBuffer());const notes:Note[]=midi.tracks.flatMap(t=>t.notes.map(n=>({midi:n.midi,name:nameOf(n.midi),start:n.time,duration:n.duration,hand:n.midi<60?'left' as const:'right' as const}))).sort((a,b)=>a.start-b.start);if(!notes.length)throw Error('No notes found in this MIDI file.');setSong({name:f.name.replace(/\.(mid|midi)$/i,''),duration:Math.max(...notes.map(n=>n.start+n.duration)),bpm:midi.header.tempos[0]?.bpm||120,notes});setCurrent(0);setPlaying(false);setHits(0);setErrors(0);setFeedback(`${notes.length} notes imported`)}catch(e){setFeedback(e instanceof Error?e.message:'Could not read MIDI file')}};
+ const importMidi=async(f?:File)=>{
+  if(!f)return;
+  setFeedback(`Loading: ${f.name}...`);
+  console.log('[PianoFlow] MIDI selected:',f.name,f.size,f.type);
+  try{
+   if(!/\\.(mid|midi)$/i.test(f.name))throw Error('Please select a .mid or .midi file.');
+   if(f.size===0)throw Error('This MIDI file is empty.');
+   const buffer=await f.arrayBuffer();
+   console.log('[PianoFlow] File read:',buffer.byteLength,'bytes');
+   const midi=new Midi(buffer);
+   const notes:Note[]=midi.tracks.flatMap(t=>t.notes.map(n=>({
+    midi:n.midi,name:nameOf(n.midi),start:n.time,duration:n.duration,
+    hand:n.midi<60?'left' as const:'right' as const
+   }))).sort((a,b)=>a.start-b.start);
+   if(!notes.length)throw Error('No notes found in this MIDI file.');
+   const duration=Math.max(...notes.map(n=>n.start+n.duration));
+   setSong({
+    name:f.name.replace(/\\.(mid|midi)$/i,''),
+    duration,bpm:midi.header.tempos[0]?.bpm||120,notes
+   });
+   setCurrent(0);
+   setPlaying(false);
+   setHits(0);
+   setErrors(0);
+   setFeedback(`✓ ${notes.length} notes imported successfully`);
+   console.log('[PianoFlow] Import successful:',notes.length,'notes');
+  }catch(e){
+   console.error('[PianoFlow] MIDI import failed:',e);
+   setFeedback(`Import failed: ${e instanceof Error?e.message:'Could not read MIDI file'}`);
+  }
+ };
+
  const visible=useMemo(()=>song.notes.filter(n=>hand==='both'||n.hand===hand),[song,hand]);const next=visible.find(n=>n.start>=current-.03);const pct=hits+errors?Math.round(hits/(hits+errors)*100):100;const keys=Array.from({length:88},(_,i)=>21+i);const shown=visible.filter(n=>n.start+n.duration>=current-.25&&n.start<current+4.5);const range={min:21,max:108};
  useEffect(()=>{const before=(e:Event)=>{e.preventDefault();setInstallPrompt(e)};const done=()=>{setInstalled(true);setInstallPrompt(null)};window.addEventListener('beforeinstallprompt',before);window.addEventListener('appinstalled',done);return()=>{window.removeEventListener('beforeinstallprompt',before);window.removeEventListener('appinstalled',done)}},[]);
  const install=async()=>{if(!installPrompt)return;await installPrompt.prompt();setInstallPrompt(null)};
