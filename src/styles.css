@@ -165,3 +165,41 @@ html{min-height:100%;background:#f3f2ee}body{overscroll-behavior-y:contain}butto
 .app.dark-mode .backdrop {
   background: #080c09c9;
 }
+
+
+/* PianoFlow: note movement and keyboard alignment */
+.roll {
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+}
+
+.note {
+  min-height: 12px;
+}
+
+.hitline {
+  top: auto !important;
+  bottom: 0 !important;
+  height: 0;
+  padding: 0;
+  border-top: 1px solid #b88e5f;
+  transform: none !important;
+  font-size: 0;
+  z-index: 5;
+  color: #a58258;
+}
+
+.hitline::after {
+  content: "PLAY HERE";
+  position: absolute;
+  right: 8px;
+  bottom: 3px;
+  font-size: 7px;
+  letter-spacing: 1px;
+  color: inherit;
+}
+
+.app.dark-mode .hitline {
+  border-color: #d0ad7b;
+  color: #d0ad7b;
+}
