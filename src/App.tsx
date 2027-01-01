@@ -25,7 +25,7 @@ export default function App(){
   setFeedback(`Loading: ${f.name}...`);
   console.log('[PianoFlow] MIDI selected:',f.name,f.size,f.type);
   try{
-   if(!/\\.(mid|midi)$/i.test(f.name))throw Error('Please select a .mid or .midi file.');
+   
    if(f.size===0)throw Error('This MIDI file is empty.');
    const buffer=await f.arrayBuffer();
    console.log('[PianoFlow] File read:',buffer.byteLength,'bytes');
