@@ -34,3 +34,134 @@ html{min-height:100%;background:#f3f2ee}body{overscroll-behavior-y:contain}butto
 .roll {
   height: clamp(220px, 42vh, 420px);
 }
+
+
+/* PianoFlow theme and piano alignment */
+.theme-toggle {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.hitline {
+  top: auto !important;
+  bottom: 0 !important;
+  transform: translateY(-100%);
+}
+.app.dark-mode {
+  background: #111512;
+  color: #e8ece7;
+}
+.app.dark-mode main,
+.app.dark-mode header {
+  color: #d5ddd4;
+}
+.app.dark-mode header {
+  border-color: #303832;
+}
+.app.dark-mode header button {
+  background: #202721;
+  border-color: #39443a;
+  color: #dce5d8;
+}
+.app.dark-mode .heading p,
+.app.dark-mode .song small,
+.app.dark-mode .playgroup small,
+.app.dark-mode .panel p,
+.app.dark-mode .panelbottom span,
+.app.dark-mode .stats small,
+.app.dark-mode footer {
+  color: #929d91;
+}
+.app.dark-mode .song,
+.app.dark-mode .studio,
+.app.dark-mode .panel,
+.app.dark-mode .libraryrow,
+.app.dark-mode .statsbox {
+  background: #1b211c;
+  border-color: #303a31;
+  color: #e8ece7;
+  box-shadow: none;
+}
+.app.dark-mode .cover {
+  background: #29352b;
+  color: #b6c9ae;
+}
+.app.dark-mode .toolbar .tabs,
+.app.dark-mode .hands {
+  background: #202820;
+}
+.app.dark-mode .tabs button,
+.app.dark-mode .hands button {
+  color: #aab5a7;
+}
+.app.dark-mode .tabs button.on,
+.app.dark-mode .hands button.chosen {
+  background: #39463a;
+  color: #f1f5ef;
+}
+.app.dark-mode .wait {
+  background: #202820;
+  border-color: #39443a;
+  color: #c5d1c0;
+}
+.app.dark-mode .roll {
+  background-image:
+    repeating-linear-gradient(to bottom,transparent 0,transparent 44px,#303a32 45px),
+    linear-gradient(#202820,#171d18);
+  border-color: #39443a;
+}
+.app.dark-mode .grid i {
+  border-color: #354037;
+}
+.app.dark-mode .hitline {
+  color: #d0ad7b;
+  border-color: #d0ad7b;
+}
+.app.dark-mode .keyboard {
+  background: #d5d8d1;
+  border-color: #566055;
+}
+.app.dark-mode .white {
+  background: linear-gradient(90deg,#e0e3dc,#bfc5bb);
+  border-color: #9ba397;
+}
+.app.dark-mode .white.pressed {
+  background: #91a88b;
+}
+.app.dark-mode .black {
+  background: linear-gradient(90deg,#303a32,#101511);
+}
+.app.dark-mode .transport,
+.app.dark-mode .panelbottom,
+.app.dark-mode .setting {
+  border-color: #303a31;
+}
+.app.dark-mode .play {
+  background: #82977b;
+  color: #111811;
+}
+.app.dark-mode .speed,
+.app.dark-mode .panelbottom button,
+.app.dark-mode .libraryrow button {
+  background: #252e26;
+  border-color: #3c493d;
+  color: #d7e1d2;
+}
+.app.dark-mode .progress {
+  background: #303a31;
+}
+.app.dark-mode .modal {
+  background: #1b211c;
+  color: #e8ece7;
+}
+.app.dark-mode .setting select {
+  background: #252e26;
+  color: #e8ece7;
+  border-color: #3c493d;
+}
+.app.dark-mode .notice {
+  background: #252e26;
+  color: #b1bcae;
+}
+.app.dark-mode .backdrop {
+  background: #080c09c9;
+}
